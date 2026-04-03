@@ -11,7 +11,7 @@ import {
 
 export function MobileLayout() {
   const navItems = [
-    { name: "Overview", path: "/home", icon: Home, exact: true },
+    { name: "Home", path: "/home", icon: Home, exact: true },
     { name: "Activity", path: "/transactions", icon: ArrowLeftRight },
     { name: "Goals", path: "/goals", icon: Target },
     { name: "Missions", path: "/missions", icon: Flag },
@@ -20,8 +20,8 @@ export function MobileLayout() {
   ]
 
   return (
-    <div className="min-h-screen w-full bg-pace-bg p-0 md:p-6">
-      <div className="mx-auto flex w-full max-w-[1180px] md:gap-6">
+    <div className="min-h-screen w-full overflow-x-hidden bg-pace-bg p-0 md:p-6">
+      <div className="mx-auto flex w-full max-w-[1180px] overflow-x-hidden md:gap-6">
         <aside className="hidden md:flex md:w-[250px] md:flex-col md:rounded-[28px] md:border md:border-pace-border md:bg-pace-surface md:px-4 md:py-5 md:shadow-[0_10px_30px_rgba(31,26,22,0.08)]">
           <div className="mb-6 rounded-2xl border border-pace-border bg-[#fff5ed] px-4 py-4">
             <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-pace-muted">
@@ -50,8 +50,8 @@ export function MobileLayout() {
           </nav>
         </aside>
 
-        <div className="relative flex min-h-screen flex-1 flex-col bg-pace-surface text-pace-ink md:min-h-[calc(100vh-3rem)] md:rounded-[28px] md:border md:border-pace-border md:shadow-[0_10px_30px_rgba(31,26,22,0.08)]">
-          <div className="flex-1 overflow-y-auto pb-[76px] md:pb-8 hide-scrollbar">
+        <div className="relative flex min-h-screen min-w-0 flex-1 flex-col overflow-x-hidden bg-pace-surface text-pace-ink md:min-h-[calc(100vh-3rem)] md:rounded-[28px] md:border md:border-pace-border md:shadow-[0_10px_30px_rgba(31,26,22,0.08)]">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pb-[112px] md:pb-8 hide-scrollbar">
             <Outlet />
           </div>
           <div className="md:hidden">

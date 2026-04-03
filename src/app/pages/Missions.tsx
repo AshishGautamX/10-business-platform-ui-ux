@@ -25,11 +25,11 @@ export function Missions() {
   ]
 
   return (
-    <div className="p-6 pb-24 md:p-8 md:pb-10">
+    <div className="p-4 pb-24 sm:p-6 md:p-8 md:pb-10">
       <div className="mx-auto max-w-[980px] space-y-7">
         <header className="space-y-2">
           <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-pace-muted">Missions</p>
-          <h1 className="text-[34px] font-bold leading-[1.05] text-pace-ink">Money Missions</h1>
+          <h1 className="text-[28px] font-bold leading-[1.05] text-pace-ink sm:text-[34px]">Money Missions</h1>
           <p className="text-[15px] font-semibold text-pace-muted">
             Weekly habit challenges generated from your spending patterns.
           </p>
@@ -42,7 +42,7 @@ export function Missions() {
                 <Flag size={14} className="text-pace-primary" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">Active this week</span>
               </div>
-              <h2 className="mt-3 text-[28px] font-bold text-pace-ink">Weekend spend cap</h2>
+              <h2 className="mt-3 text-[24px] font-bold text-pace-ink sm:text-[28px]">Weekend spend cap</h2>
               <p className="mt-2 text-[15px] font-semibold text-pace-muted">
                 Keep discretionary spend under {formatInr(capLimit)} across Saturday and Sunday.
               </p>
@@ -81,7 +81,7 @@ export function Missions() {
 
         <section className="grid gap-6 md:grid-cols-[1fr_1.1fr]">
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
-            <h3 className="text-[22px] font-bold text-pace-ink">Mission checklist</h3>
+            <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Mission checklist</h3>
             <div className="mt-4 space-y-2">
               <div className="flex items-start gap-3 rounded-2xl border border-pace-border bg-[#fffaf5] p-3">
                 <CheckCircle2 size={18} className="mt-0.5 text-pace-mint" />
@@ -108,8 +108,8 @@ export function Missions() {
           </div>
 
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[22px] font-bold text-pace-ink">Recent mission streak</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Recent mission streak</h3>
               <span className="rounded-full border border-pace-border bg-[#fff3e8] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-pace-muted">
                 Last 4 weeks
               </span>
@@ -140,7 +140,7 @@ export function Missions() {
         <section className="rounded-3xl border border-pace-border bg-pace-surface p-5">
           <div className="mb-4 flex items-center gap-2">
             <Lightbulb size={18} className="text-pace-primary" />
-            <h3 className="text-[22px] font-bold text-pace-ink">Alternative missions</h3>
+            <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Alternative missions</h3>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
             {alternatives.map((mission) => (

@@ -153,8 +153,8 @@ export function Transactions() {
 
   return (
     <div className="relative h-full bg-pace-surface">
-      <div className="sticky top-0 z-20 border-b border-pace-border bg-pace-surface px-6 pb-4 pt-6 md:px-8">
-        <h1 className="text-[34px] font-bold leading-[1.05] text-pace-ink">Activity log</h1>
+      <div className="sticky top-0 z-20 border-b border-pace-border bg-pace-surface px-4 pb-4 pt-6 sm:px-6 md:px-8">
+        <h1 className="text-[28px] font-bold leading-[1.05] text-pace-ink sm:text-[34px]">Activity log</h1>
         <p className="mt-1 text-[14px] font-semibold text-pace-muted">Tagged transactions for clearer behavior patterns.</p>
 
         <div className="mt-5 flex gap-2 overflow-x-auto pb-1 hide-scrollbar">
@@ -187,7 +187,7 @@ export function Transactions() {
         </div>
       </div>
 
-      <div className="space-y-6 p-6 pb-28 md:p-8 md:pb-10">
+      <div className="space-y-6 p-4 pb-28 sm:p-6 md:p-8 md:pb-10">
         {visibleGroups.length === 0 && (
           <div className="rounded-2xl border border-pace-border bg-[#fffaf5] p-5 text-center">
             <p className="text-[14px] font-semibold text-pace-muted">No transactions match this filter yet.</p>
@@ -208,8 +208,8 @@ export function Transactions() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-pace-border bg-pace-surface">
                     <item.icon size={18} className={item.color} />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-[15px] font-bold text-pace-ink">{item.merchant}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-bold text-pace-ink">{item.merchant}</p>
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <span className="text-[12px] font-semibold text-pace-muted">{item.category}</span>
                       <span className="rounded-full border border-pace-border bg-pace-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.07em] text-pace-muted">
@@ -229,8 +229,8 @@ export function Transactions() {
                       )}
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className={cn("text-[14px] font-bold", item.amount < 0 ? "text-pace-ink" : "text-pace-mint")}>
+                  <div className="shrink-0 text-right">
+                    <p className={cn("text-[13px] font-bold sm:text-[14px]", item.amount < 0 ? "text-pace-ink" : "text-pace-mint")}>
                       {item.amount > 0 ? "+" : ""}
                       {formatInr(Math.abs(item.amount))}
                     </p>
@@ -258,15 +258,15 @@ export function Transactions() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 220, damping: 24 }}
-              className="absolute bottom-0 left-0 right-0 z-50 rounded-t-3xl border-t border-pace-border bg-pace-surface p-6 pb-10"
+              className="absolute bottom-0 left-0 right-0 z-50 max-h-[90vh] overflow-y-auto rounded-t-3xl border-t border-pace-border bg-pace-surface p-4 pb-10 sm:p-6"
             >
               <div className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-pace-stone" />
 
               <div className="mb-5 rounded-2xl border border-pace-border bg-[#fffaf5] p-4">
                 <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">Transaction detail</p>
-                <h2 className="mt-1 text-[24px] font-bold text-pace-ink">{selectedTx.merchant}</h2>
+                <h2 className="mt-1 text-[22px] font-bold text-pace-ink sm:text-[24px]">{selectedTx.merchant}</h2>
                 <p className="mt-1 text-[14px] font-semibold text-pace-muted">{selectedTx.category}</p>
-                <p className={cn("mt-3 text-[24px] font-bold", selectedTx.amount < 0 ? "text-pace-ink" : "text-pace-mint")}>
+                <p className={cn("mt-3 text-[20px] font-bold sm:text-[24px]", selectedTx.amount < 0 ? "text-pace-ink" : "text-pace-mint")}>
                   {selectedTx.amount > 0 ? "+" : ""}
                   {formatInr(Math.abs(selectedTx.amount))}
                 </p>
@@ -275,15 +275,15 @@ export function Transactions() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between rounded-xl border border-pace-border bg-[#fffaf5] p-3">
                   <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-pace-muted">Time</span>
-                  <span className="text-[13px] font-semibold text-pace-ink">{selectedTx.time}</span>
+                  <span className="ml-3 text-right text-[13px] font-semibold text-pace-ink">{selectedTx.time}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-pace-border bg-[#fffaf5] p-3">
                   <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-pace-muted">Tag</span>
-                  <span className="text-[13px] font-semibold text-pace-ink">{selectedTx.tag}</span>
+                  <span className="ml-3 text-right text-[13px] font-semibold text-pace-ink">{selectedTx.tag}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-pace-border bg-[#fffaf5] p-3">
                   <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-pace-muted">Mission effect</span>
-                  <span className="text-[13px] font-semibold text-pace-ink">
+                  <span className="ml-3 text-right text-[13px] font-semibold text-pace-ink">
                     {selectedTx.missionImpact ? selectedTx.missionImpact : "Neutral"}
                   </span>
                 </div>

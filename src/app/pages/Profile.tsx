@@ -37,7 +37,7 @@ const groups = [
 
 export function Profile() {
   return (
-    <div className="p-6 pb-24 md:p-8 md:pb-10">
+    <div className="p-4 pb-32 sm:p-6 md:p-8 md:pb-10">
       <div className="mx-auto max-w-[980px] space-y-7">
         <header className="rounded-3xl border border-pace-border bg-[#fff3e8] p-5 md:p-6">
           <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-pace-muted">Profile</p>
@@ -45,9 +45,9 @@ export function Profile() {
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-pace-border bg-pace-surface">
               <span className="text-[20px] font-bold text-pace-primary">AG</span>
             </div>
-            <div>
-              <h1 className="text-[32px] font-bold leading-[1.05] text-pace-ink">Ashish Gautam</h1>
-              <p className="mt-1 text-[14px] font-semibold text-pace-muted">Early-career mixed-income professional</p>
+            <div className="min-w-0">
+              <h1 className="truncate text-[28px] font-bold leading-[1.05] text-pace-ink sm:text-[32px]">Ashish Gautam</h1>
+              <p className="mt-1 text-[13px] font-semibold text-pace-muted sm:text-[14px]">Early-career mixed-income professional</p>
             </div>
           </div>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
@@ -77,16 +77,20 @@ export function Profile() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: groupIndex * 0.07 + itemIndex * 0.05 }}
                   type="button"
-                  className="flex w-full items-center justify-between rounded-2xl border border-pace-border bg-pace-surface p-4 text-left transition-colors hover:bg-[#fffaf5]"
+                  className="flex w-full items-center justify-between gap-3 overflow-hidden rounded-2xl border border-pace-border bg-pace-surface p-4 text-left transition-colors hover:bg-[#fffaf5]"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-pace-border bg-[#fffaf5] text-pace-primary">
                       <item.icon size={17} />
                     </div>
-                    <span className="text-[15px] font-bold text-pace-ink">{item.label}</span>
+                    <span className="truncate text-[15px] font-bold text-pace-ink">{item.label}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    {item.value && <span className="text-[12px] font-semibold text-pace-muted">{item.value}</span>}
+                  <div className="flex shrink-0 items-center gap-2">
+                    {item.value && (
+                      <span className="max-w-[82px] truncate text-[12px] font-semibold text-pace-muted sm:max-w-none">
+                        {item.value}
+                      </span>
+                    )}
                     <ChevronRight size={16} className="text-pace-muted" />
                   </div>
                 </motion.button>
@@ -95,9 +99,15 @@ export function Profile() {
           </section>
         ))}
 
-        <footer className="pt-2 text-center">
+        <footer className="hidden pt-2 text-center md:block">
           <p className="text-[12px] font-semibold text-pace-muted">Pace v1.1 - Built for habit-driven money growth</p>
         </footer>
+
+        <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+64px)] z-40 px-4 md:hidden pointer-events-none">
+          <p className="mx-auto w-full max-w-[980px] rounded-xl border border-pace-border bg-pace-surface/95 px-3 py-2 text-center text-[11px] font-semibold text-pace-muted shadow-[0_4px_14px_rgba(31,26,22,0.08)] backdrop-blur">
+            Pace v1.1 - Built for habit-driven money growth
+          </p>
+        </div>
       </div>
     </div>
   )

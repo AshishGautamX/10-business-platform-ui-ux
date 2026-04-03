@@ -43,13 +43,13 @@ export function Insights() {
   const [month] = useState("April 2026")
 
   return (
-    <div className="p-6 pb-24 md:p-8 md:pb-10">
+    <div className="p-4 pb-24 sm:p-6 md:p-8 md:pb-10">
       <div className="mx-auto max-w-[980px] space-y-7">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-pace-muted">Insights</p>
-            <h1 className="text-[34px] font-bold leading-[1.05] text-pace-ink">Spending patterns</h1>
-            <p className="mt-1 text-[15px] font-semibold text-pace-muted">Plain-language insights connected to weekly missions.</p>
+            <h1 className="text-[28px] font-bold leading-[1.05] text-pace-ink sm:text-[34px]">Spending patterns</h1>
+            <p className="mt-1 text-[14px] font-semibold text-pace-muted sm:text-[15px]">Plain-language insights connected to weekly missions.</p>
           </div>
           <button className="inline-flex items-center gap-2 rounded-full border border-pace-border bg-pace-surface px-4 py-2 text-[13px] font-bold text-pace-ink">
             {month}
@@ -59,7 +59,7 @@ export function Insights() {
 
         <section className="rounded-3xl border border-pace-border bg-[#fff3e8] p-5 md:p-6">
           <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-pace-muted">Pattern</p>
-          <h2 className="mt-2 text-[28px] font-bold text-pace-ink">Weekend food spend spikes above your baseline.</h2>
+          <h2 className="mt-2 text-[24px] font-bold text-pace-ink sm:text-[28px]">Weekend food spend spikes above your baseline.</h2>
           <p className="mt-2 text-[15px] font-semibold text-pace-muted">
             You spent {formatInr(8400)} on dining this month, with 61% happening between Friday evening and Sunday.
           </p>
@@ -72,7 +72,7 @@ export function Insights() {
 
         <section className="grid gap-6 md:grid-cols-[1.1fr_1fr]">
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
-            <h3 className="text-[22px] font-bold text-pace-ink">Category breakdown</h3>
+            <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Category breakdown</h3>
             <div className="mt-4 space-y-3">
               {categoryData.map((item) => (
                 <div key={item.name} className="rounded-2xl border border-pace-border bg-[#fffaf5] p-3">
@@ -92,12 +92,12 @@ export function Insights() {
           </div>
 
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
-            <h3 className="text-[22px] font-bold text-pace-ink">When spending peaks</h3>
+            <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">When spending peaks</h3>
             <p className="mt-1 text-[14px] font-semibold text-pace-muted">Higher color intensity means higher daily spend.</p>
-            <div className="mt-4 grid grid-cols-7 gap-2">
+            <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2">
               {dayPattern.map((day) => (
                 <div key={day.day} className="space-y-2 text-center">
-                  <div className="mx-auto h-10 w-10 rounded-xl" style={{ backgroundColor: heatColor(day.level) }} />
+                  <div className="mx-auto h-8 w-8 rounded-lg sm:h-10 sm:w-10 sm:rounded-xl" style={{ backgroundColor: heatColor(day.level) }} />
                   <p className="text-[11px] font-bold text-pace-muted">{day.day}</p>
                 </div>
               ))}
@@ -113,7 +113,7 @@ export function Insights() {
 
         <section className="grid gap-6 md:grid-cols-[1fr_1fr]">
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
-            <h3 className="text-[22px] font-bold text-pace-ink">Monthly trend</h3>
+            <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Monthly trend</h3>
             <div className="mt-4 h-[180px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={trendData} margin={{ left: -20 }}>
@@ -136,7 +136,7 @@ export function Insights() {
           <div className="rounded-3xl border border-pace-border bg-pace-surface p-5">
             <div className="mb-3 flex items-center gap-2">
               <Lightbulb size={17} className="text-pace-primary" />
-              <h3 className="text-[22px] font-bold text-pace-ink">Action card</h3>
+              <h3 className="text-[20px] font-bold text-pace-ink sm:text-[22px]">Action card</h3>
             </div>
             <p className="text-[15px] font-semibold leading-relaxed text-pace-muted">
               Your weekday spend is steady. The easiest way to improve this month is to protect weekend discretionary spend.
