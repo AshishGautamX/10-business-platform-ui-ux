@@ -1,30 +1,27 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
+import { ArrowRight, Calculator } from "lucide-react"
 import { Button } from "../components/ui/Button"
-import { ArrowRight, IndianRupee, PieChart } from "lucide-react"
+
+function formatInr(value: number) {
+  return `INR ${value.toLocaleString("en-IN")}`
+}
 
 export function OnboardingSetup() {
   const navigate = useNavigate()
-  const [salary, setSalary] = useState<string>("80000")
+  const [income, setIncome] = useState("85000")
 
-  const numericSalary = parseInt(salary.replace(/\D/g, "") || "0", 10)
-  const needs = Math.round(numericSalary * 0.5)
-  const wants = Math.round(numericSalary * 0.3)
-  const savings = Math.round(numericSalary * 0.2)
+  const numericIncome = Number.parseInt(income.replace(/\D/g, "") || "0", 10)
+  const essentials = Math.round(numericIncome * 0.5)
+  const lifestyle = Math.round(numericIncome * 0.3)
+  const future = Math.round(numericIncome * 0.2)
+  const weeklySafe = Math.round((numericIncome - future) / 4)
 
-  const formatRupee = (num: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(num)
-  }
-
-  const splits = [
-    { label: "Needs", percent: 50, amount: needs, color: "bg-indigo-600", text: "text-indigo-900" },
-    { label: "Wants", percent: 30, amount: wants, color: "bg-amber-500", text: "text-amber-900" },
-    { label: "Savings", percent: 20, amount: savings, color: "bg-emerald-500", text: "text-emerald-900" },
+  const splitCards = [
+    { label: "Essentials", note: "Rent, bills, transport", amount: essentials, color: "bg-pace-primary" },
+    { label: "Lifestyle", note: "Food, social, personal", amount: lifestyle, color: "bg-pace-yellow" },
+    { label: "Future", note: "Goals and emergency", amount: future, color: "bg-pace-mint" },
   ]
 
   return (
@@ -32,86 +29,77 @@ export function OnboardingSetup() {
       initial={{ x: "100%", opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: "-100%", opacity: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="h-full flex flex-col p-6 bg-white"
+      transition={{ type: "spring", stiffness: 240, damping: 28 }}
+      className="mx-auto flex min-h-screen w-full max-w-[620px] flex-col bg-pace-surface p-6 sm:p-10"
     >
-      <div className="flex-1 mt-12">
-        <h2 className="text-[28px] font-bold text-gray-900 mb-2 leading-tight">
-          Set your budget
-        </h2>
-        <p className="text-[16px] text-gray-500 mb-8">
-          Enter your monthly take-home salary
+      <div className="flex-1">
+        <p className="inline-flex rounded-full border border-pace-border bg-[#fff3e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">
+          Quick setup
         </p>
 
-        <div className="relative mb-12">
-          <div className="flex items-center justify-center text-[48px] font-bold text-indigo-600 w-full bg-indigo-50/50 rounded-[24px] py-8 border-2 border-indigo-100">
-            <span className="text-indigo-400 mr-2">₹</span>
+        <h2 className="mt-4 text-[34px] font-bold leading-[1.05] text-pace-ink sm:text-[40px]">Set your monthly baseline.</h2>
+        <p className="mt-3 max-w-[520px] text-[15px] font-medium text-pace-muted">
+          This gives us your first mission and a weekly safe-to-spend range.
+        </p>
+
+        <div className="mt-7 rounded-3xl border border-pace-border bg-[#fff6ee] p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">Monthly income</p>
+          <div className="mt-2 flex items-end gap-3">
+            <span className="text-[16px] font-bold text-pace-muted">INR</span>
             <input
               type="text"
-              value={salary}
-              onChange={(e) => setSalary(e.target.value)}
-              className="bg-transparent border-none outline-none text-center w-[200px] text-indigo-600 tabular-nums placeholder:text-indigo-200"
+              value={income}
+              onChange={(event) => setIncome(event.target.value)}
+              className="w-full border-none bg-transparent p-0 text-[44px] font-bold leading-none text-pace-ink outline-none"
               placeholder="0"
             />
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[16px] font-semibold flex items-center gap-2">
-              <PieChart size={18} className="text-gray-400" />
-              Suggested 50/30/20 split
-            </h3>
+        <div className="mt-6 rounded-2xl border border-pace-border bg-[#fffaf5] p-4">
+          <div className="mb-4 flex items-center gap-2">
+            <Calculator size={16} className="text-pace-primary" />
+            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-pace-muted">Suggested split</p>
           </div>
 
-          <div className="flex gap-2 mb-6">
-            <div className="h-2 rounded-full bg-indigo-600 flex-[5]" />
-            <div className="h-2 rounded-full bg-amber-500 flex-[3]" />
-            <div className="h-2 rounded-full bg-emerald-500 flex-[2]" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-3">
-            {splits.map((s, i) => (
+          <div className="space-y-3">
+            {splitCards.map((card, index) => (
               <motion.div
-                key={s.label}
-                initial={{ y: 20, opacity: 0 }}
+                key={card.label}
+                initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.1 + i * 0.1 }}
-                className="flex items-center justify-between p-4 rounded-[16px] bg-gray-50 border border-gray-100"
+                transition={{ delay: index * 0.08 }}
+                className="rounded-xl border border-pace-border bg-pace-surface p-3"
               >
-                <div className="flex items-center gap-3">
-                  <div className={`w-3 h-3 rounded-full ${s.color}`} />
-                  <div>
-                    <span className="text-[14px] font-semibold text-gray-900 block">
-                      {s.label}
-                    </span>
-                    <span className="text-[12px] text-gray-500 font-medium">
-                      {s.percent}%
-                    </span>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <span className={`mt-[6px] block h-2.5 w-2.5 rounded-full ${card.color}`} />
+                    <div>
+                      <p className="text-[15px] font-bold text-pace-ink">{card.label}</p>
+                      <p className="text-[12px] font-semibold text-pace-muted">{card.note}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="text-[16px] font-bold tabular-nums text-gray-900">
-                  {formatRupee(s.amount)}
+                  <p className="text-[15px] font-bold text-pace-ink">{formatInr(card.amount)}</p>
                 </div>
               </motion.div>
             ))}
           </div>
+
+          <div className="mt-4 rounded-xl border border-pace-border bg-[#fff3e8] px-3 py-2">
+            <p className="text-[12px] font-bold text-pace-muted">Estimated weekly safe spend</p>
+            <p className="text-[20px] font-bold text-pace-ink">{formatInr(weeklySafe)}</p>
+          </div>
         </div>
       </div>
 
-      <div className="pb-8 space-y-4">
-        <div className="flex justify-center mb-6">
-          <div className="flex gap-2">
-            <div className="w-2 h-2 rounded-full bg-gray-200" />
-            <div className="w-2 h-2 rounded-full bg-gray-200" />
-            <div className="w-2 h-2 rounded-full bg-indigo-600" />
-          </div>
+      <div className="space-y-5 pb-4 pt-8">
+        <div className="flex gap-2">
+          <div className="h-2 w-2 rounded-full bg-pace-stone" />
+          <div className="h-2 w-2 rounded-full bg-pace-stone" />
+          <div className="h-2 w-6 rounded-full bg-pace-primary" />
         </div>
-        <Button
-          onClick={() => navigate("/home")}
-          className="w-full h-[56px] text-[16px] gap-2"
-        >
-          Start tracking <ArrowRight size={20} />
+        <Button onClick={() => navigate("/home")} className="gap-2">
+          Start with Pace <ArrowRight size={18} />
         </Button>
       </div>
     </motion.div>

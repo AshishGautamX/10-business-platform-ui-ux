@@ -8,7 +8,7 @@ import { OnboardingSetup } from "./pages/OnboardingSetup"
 import { Home } from "./pages/Home"
 import { Transactions } from "./pages/Transactions"
 import { Goals } from "./pages/Goals"
-import { FloScore } from "./pages/FloScore"
+import { Missions } from "./pages/Missions"
 import { Insights } from "./pages/Insights"
 import { Profile } from "./pages/Profile"
 
@@ -36,9 +36,9 @@ export const router = createBrowserRouter([
       { path: "home", element: <Home /> },
       { path: "transactions", element: <Transactions /> },
       { path: "goals", element: <Goals /> },
+      { path: "missions", element: <Missions /> },
       { path: "insights", element: <Insights /> },
       { path: "profile", element: <Profile /> },
-      { path: "flo-score", element: <FloScore /> },
     ],
   },
 ])

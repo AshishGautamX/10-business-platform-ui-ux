@@ -1,34 +1,51 @@
 import { useNavigate } from "react-router-dom"
+import { Compass, Wallet } from "lucide-react"
 import { Button } from "../components/ui/Button"
-import { Wallet } from "lucide-react"
 
 export function OnboardingWelcome() {
   const navigate = useNavigate()
 
   return (
-    <div className="h-full flex flex-col justify-between p-6 bg-gradient-to-b from-indigo-700 via-indigo-600 to-sky-500 text-white">
-      <div className="flex-1 flex flex-col items-center justify-center">
-        <div className="w-48 h-48 bg-white/20 rounded-[40px] flex items-center justify-center mb-12 shadow-[0_20px_40px_rgba(15,23,42,0.35)] border border-white/35 backdrop-blur-md">
-          <Wallet size={80} strokeWidth={1.5} className="text-white" />
+    <div className="flex min-h-screen w-full flex-col justify-between bg-pace-surface p-6 sm:p-10">
+      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center">
+        <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-pace-border bg-pace-primary-soft px-3 py-1">
+          <Compass size={14} className="text-pace-primary-strong" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-primary-strong">
+            Pace Onboarding
+          </span>
         </div>
 
-        <h1 className="text-[28px] font-bold text-center leading-tight mb-4 text-white">
-          Your money, finally making sense
+        <div className="mb-7 grid grid-cols-2 gap-3 rounded-3xl border border-pace-border bg-[#fff3e8] p-4">
+          <div className="rounded-2xl border border-pace-border bg-pace-surface p-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">This week</p>
+            <p className="mt-2 text-[20px] font-bold text-pace-ink">1 Mission</p>
+            <p className="mt-1 text-[13px] font-semibold text-pace-muted">Weekend spend cap</p>
+          </div>
+          <div className="rounded-2xl border border-pace-border bg-pace-surface p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">Flow</p>
+              <Wallet size={18} className="text-pace-primary" />
+            </div>
+            <p className="mt-2 text-[20px] font-bold text-pace-ink">INR 8,200</p>
+            <p className="mt-1 text-[13px] font-semibold text-pace-muted">Safe this week</p>
+          </div>
+        </div>
+
+        <h1 className="text-[34px] font-bold leading-[1.05] text-pace-ink sm:text-[42px]">
+          Money habits that move at your pace.
         </h1>
-        <p className="text-center text-white/90 text-[16px] max-w-[280px]">
-          Flo helps you see where your money goes - without the overwhelm.
+        <p className="mt-4 max-w-[520px] text-[16px] font-medium leading-relaxed text-pace-muted">
+          Pace helps early-career professionals with salary, freelance, or mixed income build weekly money habits
+          without getting buried in dashboards.
         </p>
       </div>
 
-      <div className="pb-8 space-y-4">
-        <Button
-          onClick={() => navigate("/onboarding/features")}
-          className="bg-white hover:bg-indigo-50 text-indigo-800 shadow-lg w-full h-[56px] text-[16px]"
-        >
+      <div className="mx-auto w-full max-w-[560px] space-y-3 pb-4">
+        <Button onClick={() => navigate("/onboarding/features")} className="h-[54px] text-[15px]">
           Get Started
         </Button>
-        <p className="text-center text-sm font-medium text-white/90">
-          Already have an account? <span className="underline cursor-pointer">Sign in</span>
+        <p className="text-center text-sm font-semibold text-pace-muted">
+          Already have an account? <span className="cursor-pointer text-pace-primary-strong">Sign in</span>
         </p>
       </div>
     </div>

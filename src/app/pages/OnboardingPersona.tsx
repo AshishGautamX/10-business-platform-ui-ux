@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
+import { Briefcase, PenTool, Layers, Zap, CheckCircle2 } from "lucide-react"
 import { Button } from "../components/ui/Button"
-import { Briefcase, PenTool, LayoutDashboard, CheckCircle2 } from "lucide-react"
 import { cn } from "../lib/utils"
 
 export function OnboardingPersona() {
@@ -13,20 +13,26 @@ export function OnboardingPersona() {
     {
       id: "salaried",
       title: "Salaried",
-      desc: "Fixed monthly income",
+      desc: "Stable monthly income and fixed bills.",
       icon: Briefcase,
     },
     {
       id: "freelance",
       title: "Freelance",
-      desc: "Project-based or variable",
+      desc: "Variable projects and changing monthly flow.",
       icon: PenTool,
     },
     {
       id: "mixed",
-      title: "Mixed",
-      desc: "Both salary and side income",
-      icon: LayoutDashboard,
+      title: "Mixed income",
+      desc: "Primary salary plus freelance or side income.",
+      icon: Layers,
+    },
+    {
+      id: "transition",
+      title: "In transition",
+      desc: "Building a new routine while income is shifting.",
+      icon: Zap,
     },
   ]
 
@@ -35,75 +41,71 @@ export function OnboardingPersona() {
       initial={{ x: "100%", opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: "-100%", opacity: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="h-full flex flex-col p-6 bg-white"
+      transition={{ type: "spring", stiffness: 240, damping: 28 }}
+      className="mx-auto flex min-h-screen w-full max-w-[620px] flex-col bg-pace-surface p-6 sm:p-10"
     >
-      <div className="flex-1 mt-12">
-        <h2 className="text-[28px] font-bold text-gray-900 mb-8 leading-tight">
-          How do you earn?
+      <div className="flex-1">
+        <p className="inline-flex rounded-full border border-pace-border bg-[#fff3e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-pace-muted">
+          Setup profile
+        </p>
+        <h2 className="mt-4 text-[34px] font-bold leading-[1.05] text-pace-ink sm:text-[40px]">
+          What best describes your money flow?
         </h2>
+        <p className="mt-3 max-w-[520px] text-[15px] font-medium text-pace-muted">
+          We use this to shape your first weekly missions and insights.
+        </p>
 
-        <div className="space-y-4">
-          {options.map((opt, i) => {
-            const isSelected = selected === opt.id
+        <div className="mt-8 grid gap-3">
+          {options.map((option, index) => {
+            const isSelected = selected === option.id
+
             return (
               <motion.button
-                key={opt.id}
-                initial={{ y: 20, opacity: 0 }}
+                key={option.id}
+                initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.1 + i * 0.1 }}
-                onClick={() => setSelected(opt.id)}
+                transition={{ delay: index * 0.08 }}
+                type="button"
+                onClick={() => setSelected(option.id)}
                 className={cn(
-                  "w-full text-left p-5 rounded-[20px] border-2 transition-all flex items-center justify-between",
+                  "rounded-2xl border p-4 text-left transition-colors",
                   isSelected
-                    ? "border-indigo-600 bg-indigo-50"
-                    : "border-gray-100 bg-white hover:border-gray-200"
+                    ? "border-pace-primary bg-pace-primary-soft"
+                    : "border-pace-border bg-[#fffaf5] hover:bg-[#fdf3e9]"
                 )}
               >
-                <div className="flex items-center gap-4">
-                  <div className={cn(
-                    "w-12 h-12 rounded-[14px] flex items-center justify-center shrink-0",
-                    isSelected ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-500"
-                  )}>
-                    <opt.icon size={24} strokeWidth={2} />
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={cn(
+                        "mt-1 flex h-10 w-10 items-center justify-center rounded-xl border",
+                        isSelected
+                          ? "border-pace-primary bg-pace-surface text-pace-primary"
+                          : "border-pace-border bg-pace-surface text-pace-muted"
+                      )}
+                    >
+                      <option.icon size={18} />
+                    </div>
+                    <div>
+                      <p className="text-[18px] font-bold text-pace-ink">{option.title}</p>
+                      <p className="mt-1 text-[14px] font-semibold text-pace-muted">{option.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className={cn(
-                      "text-[18px] font-semibold mb-1",
-                      isSelected ? "text-indigo-900" : "text-gray-900"
-                    )}>
-                      {opt.title}
-                    </h3>
-                    <p className={cn(
-                      "text-[14px]",
-                      isSelected ? "text-indigo-700/80" : "text-gray-500"
-                    )}>
-                      {opt.desc}
-                    </p>
-                  </div>
+                  {isSelected && <CheckCircle2 size={20} className="text-pace-primary" />}
                 </div>
-                {isSelected && (
-                  <CheckCircle2 size={24} className="text-indigo-600 fill-indigo-100" />
-                )}
               </motion.button>
             )
           })}
         </div>
       </div>
 
-      <div className="pb-8 space-y-4">
-        <div className="flex justify-center mb-6">
-          <div className="flex gap-2">
-            <div className="w-2 h-2 rounded-full bg-gray-200" />
-            <div className="w-2 h-2 rounded-full bg-indigo-600" />
-            <div className="w-2 h-2 rounded-full bg-gray-200" />
-          </div>
+      <div className="space-y-5 pb-4 pt-8">
+        <div className="flex gap-2">
+          <div className="h-2 w-2 rounded-full bg-pace-stone" />
+          <div className="h-2 w-6 rounded-full bg-pace-primary" />
+          <div className="h-2 w-2 rounded-full bg-pace-stone" />
         </div>
-        <Button
-          onClick={() => navigate("/onboarding/setup")}
-          disabled={!selected}
-          className="w-full h-[56px] text-[16px]"
-        >
+        <Button onClick={() => navigate("/onboarding/setup")} disabled={!selected}>
           Continue
         </Button>
       </div>
