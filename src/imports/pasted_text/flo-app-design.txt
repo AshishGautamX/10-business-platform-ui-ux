@@ -1,0 +1,360 @@
+You are a senior product designer. Create a complete, high-fidelity mobile app design 
+(iOS, 390×844px frames) in Figma for a personal finance app called "Flo" — 
+a money management experience built for first-job young professionals 
+(ages 22–28) who are managing a salary for the first time.
+
+═══════════════════════════════════════
+DESIGN SYSTEM — SET THIS UP FIRST
+═══════════════════════════════════════
+
+Color Palette:
+- Primary: #4F46E5 (Indigo) — CTAs, active states, highlights
+- Primary Light: #EEF2FF — pill backgrounds, card accents
+- Success: #10B981 (Emerald) — income, positive trends
+- Warning: #F59E0B (Amber) — overspending alerts
+- Danger: #EF4444 (Red) — over-budget states
+- Neutral 900: #111827 — headings
+- Neutral 600: #4B5563 — body text
+- Neutral 400: #9CA3AF — labels, captions
+- Neutral 100: #F3F4F6 — card backgrounds, dividers
+- White: #FFFFFF — screen background
+
+Typography (use Inter font):
+- H1: 28px, weight 700, color Neutral 900
+- H2: 22px, weight 600, color Neutral 900
+- H3: 18px, weight 600, color Neutral 900
+- Body Large: 16px, weight 400, color Neutral 600
+- Body Small: 14px, weight 400, color Neutral 600
+- Label/Caption: 12px, weight 500, color Neutral 400
+- Numbers/Amounts: use tabular nums, weight 700
+
+Spacing system: 4px base grid. Use 8, 12, 16, 20, 24, 32, 40px.
+
+Corner radius:
+- Cards: 20px
+- Buttons: 14px
+- Pills/chips: 999px (fully rounded)
+- Input fields: 12px
+- Bottom sheets: 24px top corners only
+
+Shadows: subtle only — box-shadow: 0 2px 12px rgba(0,0,0,0.06)
+
+Bottom navigation bar: 5 tabs — Home, Transactions, Goals, Insights, Profile
+Use filled icons for active state, outline icons for inactive.
+
+═══════════════════════════════════════
+SCREEN 1 — ONBOARDING (3 slides + 1 setup)
+═══════════════════════════════════════
+
+Create 4 frames for onboarding:
+
+Slide 1 — Welcome:
+- Full screen with soft indigo gradient background (#4F46E5 to #818CF8)
+- Large centered illustration: a simple abstract wallet or coin graphic (geometric, flat style)
+- Heading: "Your money, finally making sense"
+- Subtext: "Flo helps you see where your money goes — without the overwhelm."
+- Bottom: "Get Started" primary button (full width, white text on indigo)
+- Below button: "Already have an account? Sign in" in small text
+
+Slide 2 — Value prop:
+- White background
+- 3 feature highlights stacked vertically, each as a horizontal card with:
+  * Icon (indigo, 40×40 rounded square bg)
+  * Title + one-line description
+  * Features: "See your full picture", "Track goals effortlessly", "Understand your habits"
+- Progress dots at bottom (3 dots, first active)
+- "Next" button bottom right
+
+Slide 3 — Persona setup:
+- White background
+- Heading: "How do you earn?"
+- 3 large selectable cards (tap to select with indigo border + checkmark):
+  * Salaried — "Fixed monthly income"
+  * Freelance — "Project-based or variable"
+  * Mixed — "Both salary and side income"
+- "Continue" button at bottom
+
+Slide 4 — Quick setup:
+- Heading: "Set your monthly budget"
+- Large centered number input for monthly take-home salary (big font, indigo color)
+- Below: 3 auto-suggested budget split cards using 50/30/20 rule:
+  * Needs 50% | Wants 30% | Savings 20%
+  * Show ₹ amounts based on entered salary
+- "Start tracking →" CTA button
+
+═══════════════════════════════════════
+SCREEN 2 — HOME / DASHBOARD
+═══════════════════════════════════════
+
+Top section (no nav bar, extends to status bar):
+- Greeting: "Good morning, Aryan 👋" (H3, Neutral 600)
+- Month + year label: "April 2026"
+- Large balance card (full width, indigo gradient, rounded 24px):
+  * "Total Balance" label (white, 12px)
+  * ₹1,24,500 in large white bold numbers (32px)
+  * Below: two mini stats side by side:
+    - "↑ Income ₹82,000" in green
+    - "↓ Spent ₹34,200" in red/white
+  * Small circular avatar top-right of card
+
+Spending ring section:
+- Section label: "This month's spending"
+- Donut chart (180px diameter) centered, showing 3–4 spending categories
+- Legend below chart: colored dots + category name + amount + percentage
+  * Food & Dining — ₹8,400 — 24%
+  * Transport — ₹4,200 — 12%
+  * Entertainment — ₹6,100 — 18%
+  * Others — ₹15,500 — 46%
+
+Quick actions row:
+- 4 icon buttons in a row: Add Expense | Transfer | Goals | Reports
+- Each: 56×56 rounded square, indigo light bg, indigo icon, label below
+
+Recent transactions:
+- Section header: "Recent" + "See all" link (right)
+- 3 transaction rows, each showing:
+  * Category icon (colored rounded square, 40×40)
+  * Merchant name (bold) + category below
+  * Amount right-aligned (red for expense, green for income)
+  * Date label (caption)
+
+Flo Score teaser card (signature feature — see Screen 5):
+- Full-width card, indigo light background
+- "Your Flo Score this week" label
+- Large score: 74/100 with a horizontal progress bar
+- Mood label: "Doing well 🌿" 
+- "View full breakdown →" link
+
+═══════════════════════════════════════
+SCREEN 3 — TRANSACTIONS
+═══════════════════════════════════════
+
+Header:
+- Title: "Transactions"
+- Filter row: horizontal scrollable pills — All | Food | Transport | 
+  Shopping | Bills | Entertainment (active pill: indigo fill, white text)
+- Search bar below filter row (rounded, neutral bg, search icon)
+
+Transaction list grouped by date:
+- Date group header: "Today" / "Yesterday" / "March 28" (caption, neutral 400)
+- Each transaction row:
+  * Left: category icon (48×48 rounded square with color-coded background)
+  * Center: merchant name (body, bold) + category tag (small pill)
+  * Right: amount (red for debit, green for credit) + time (caption below)
+  * Light divider between rows
+- Show at least 8 transactions across 3 date groups
+
+Bottom sheet for transaction detail (show as overlay frame):
+- Drag handle at top
+- Large category icon (64×64) centered
+- Merchant name H2
+- Amount in large indigo number
+- Details list: Date | Time | Category | Payment method | Note
+- "Edit" and "Delete" buttons at bottom
+
+═══════════════════════════════════════
+SCREEN 4 — GOALS
+═══════════════════════════════════════
+
+Header: "My Goals" + "+ New Goal" button (indigo, top right)
+
+Active goals — 2 goal cards, each showing:
+- Goal name (bold)
+- Progress bar (colored, rounded, showing % complete)
+- "₹12,000 saved of ₹50,000" below bar
+- Target date: "Due June 2026"
+- Small circular icon representing goal type (vacation, emergency fund, gadget)
+- Subtle card shadow, white background, 20px radius
+
+Goal 1: Emergency Fund — 38% complete — indigo bar
+Goal 2: New MacBook — 61% complete — emerald bar
+
+"Add a Goal" empty state card:
+- Dashed border card
+- Centered icon + "Start a new goal" text + "+ Add" button
+
+Habit Challenge section (below goals):
+- Section label: "This Week's Challenge"
+- Card with amber/yellow accent:
+  * Challenge title: "No-spend weekend 🎯"
+  * Description: "Avoid non-essential spending Sat–Sun"
+  * Progress: Day 1 of 2 — two circular day indicators
+  * "Mark today complete" button
+
+═══════════════════════════════════════
+SCREEN 5 — FLO SCORE (SIGNATURE FEATURE)
+═══════════════════════════════════════
+
+This is the unique feature. The "Flo Score" is a weekly financial wellness 
+score (0–100) that blends spending behavior, savings consistency, and 
+goal progress into one simple number with an emotional label.
+
+Header: "Your Flo Score" + week range "Mar 31 – Apr 6"
+
+Score hero section:
+- Large circular score ring (200px) centered on screen
+- Score number inside: "74" in 48px bold indigo
+- Ring fill: 74% in indigo, rest in neutral 100
+- Below ring: mood label in a pill — "Doing well 🌿" (green pill)
+- Subtext: "You're on track. Small wins are adding up."
+
+Score breakdown — 3 horizontal metric rows, each with:
+- Label (e.g. "Spending control")
+- Mini horizontal bar showing score out of 10
+- Score value right-aligned (e.g. 7/10)
+Metrics:
+  * Spending control — 7/10 (indigo)
+  * Savings habit — 8/10 (emerald)
+  * Goal progress — 6/10 (amber)
+
+Weekly trend chart:
+- Label: "Last 4 weeks"
+- Simple line chart showing score trend: 58 → 65 → 70 → 74
+- X-axis: week labels, Y-axis: score range 40–100
+- Line color: indigo, data point dots highlighted
+
+Insight card below chart:
+- Indigo light background card
+- Icon: lightbulb
+- "You spent 12% less on dining this week. Keep it up!"
+- Small "See all insights →" link
+
+Score mood states reference (show as small legend at bottom):
+- 0–40: Needs attention 🔴
+- 41–60: Getting there 🟡  
+- 61–80: Doing well 🟢
+- 81–100: Excellent 🌟
+
+═══════════════════════════════════════
+SCREEN 6 — INSIGHTS
+═══════════════════════════════════════
+
+Header: "Insights" + month selector dropdown "April 2026 ▾"
+
+Top insight card (full width, indigo gradient):
+- "💡 Your biggest spend this month"
+- Category name: "Food & Dining"
+- Amount: ₹8,400
+- vs last month: "↑ 18% more than March"
+
+Category breakdown section:
+- Horizontal bar chart — each category as a labeled bar
+- Bars are color-coded, show ₹ amount at end
+- Show 5 categories
+
+Spending pattern card:
+- Label: "When do you spend most?"
+- 7-day heatmap row (Mon–Sun): colored squares showing spend intensity
+  * Light indigo = low spend, dark indigo = high spend
+  * Labels below each day
+
+Smart tip card:
+- White card, left border accent in amber
+- "💬 Flo Tip"
+- "You tend to overspend on weekends. Try setting a ₹1,500 weekend budget."
+- "Set limit →" button (text style, indigo)
+
+Month comparison mini chart:
+- Label: "Monthly spending trend"
+- 4-bar bar chart: Jan | Feb | Mar | Apr
+- Apr bar highlighted in indigo, rest in neutral 200
+
+═══════════════════════════════════════
+SCREEN 7 — PROFILE / SETTINGS
+═══════════════════════════════════════
+
+Top section:
+- Circular avatar (64px) + Name "Aryan Sharma" (H2) + "First-job Professional" tag
+- Indigo light card showing: Member since | Flo Score | Goals completed
+
+Settings groups (each as a card with list rows):
+
+Group 1 — Account:
+- Edit Profile
+- Linked Accounts
+- Notification Preferences
+
+Group 2 — Budget & Goals:
+- Monthly Budget
+- Spending Categories
+- Recurring Expenses
+
+Group 3 — App:
+- Appearance (Light/Dark)
+- Data & Privacy
+- Help & Support
+
+Each row: icon left | label | chevron right
+Use neutral 100 card bg, 12px radius, subtle dividers between rows
+
+Footer: App version + "Sign out" in red text
+
+═══════════════════════════════════════
+COMPONENT LIBRARY — CREATE THESE
+═══════════════════════════════════════
+
+Build a component page with:
+1. Button variants: Primary | Secondary | Ghost | Destructive (all sizes)
+2. Input field: Default | Focused | Error | Disabled states
+3. Transaction row component (with variants)
+4. Goal card component
+5. Category icon set (10 icons: food, transport, shopping, bills, 
+   health, entertainment, travel, education, savings, misc)
+6. Score ring component
+7. Bottom navigation bar (all 5 active states)
+8. Chips/pills: default, active, disabled
+9. Empty state template
+10. Bottom sheet template
+
+═══════════════════════════════════════
+PROTOTYPE CONNECTIONS — SET THESE UP
+═══════════════════════════════════════
+
+Connect the following flows:
+
+Flow 1 — Onboarding:
+Slide 1 → (tap "Get Started") → Slide 2 → (tap "Next") → Slide 3 → 
+(tap any card + "Continue") → Slide 4 → (tap "Start tracking") → Home
+
+Flow 2 — Main navigation:
+Home ↔ Transactions ↔ Goals ↔ Insights ↔ Profile
+(all connected via bottom nav bar taps)
+
+Flow 3 — Transaction detail:
+Transactions screen → (tap any transaction row) → 
+Transaction detail bottom sheet (slide up animation)
+
+Flow 4 — Flo Score:
+Home screen → (tap Flo Score teaser card) → Flo Score full screen
+
+Use "Smart Animate" for transitions between main screens.
+Use "Push" (left) transition for detail screens.
+Use "Move in from bottom" for bottom sheets.
+
+═══════════════════════════════════════
+FRAME & FILE ORGANIZATION
+═══════════════════════════════════════
+
+Figma pages to create:
+- Page 1: "Cover" — project title card with app name, your name, date
+- Page 2: "Design System" — colors, typography, spacing, components
+- Page 3: "Onboarding Flow" — 4 onboarding frames in a row
+- Page 4: "Core Screens" — all 7 main screens in a row
+- Page 5: "Prototype" — all screens connected for presentation
+- Page 6: "UX Notes" — annotated screenshots with decision callouts
+
+Frame naming convention:
+- 01_Onboarding_Welcome
+- 02_Onboarding_Features
+- 03_Onboarding_Persona
+- 04_Onboarding_Setup
+- 05_Home_Dashboard
+- 06_Transactions
+- 07_Goals
+- 08_Flo_Score
+- 09_Insights
+- 10_Profile
+
+All screens: 390×844px (iPhone 14 Pro size)
+Use Auto Layout wherever possible.
+Use Figma Variables for color tokens.
